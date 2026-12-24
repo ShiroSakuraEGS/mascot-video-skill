@@ -22,7 +22,7 @@ python $S/make.py final videos/my-video     # out/my-video.mp4
 1. 開一個分支，新增 `videos/my-video/project.json` 和 `videos/my-video/scenes.js`。內容從 `.agents/skills/mascot-video/assets/template/` 的同名檔改。`engine.js`、`page.html`、`qr.js` 和角色圖不用放，雲端會補上。用別的角色時在 `project.json` 加 `"rig": "baiying"`。
 2. 推上去後約 3 分鐘，雲端會把 `videos/my-video/preview/sheet.jpg` 和 `preview/report.txt` 存回同一個分支。
 3. 讀 report 修掉每個 ✗，打開 sheet.jpg 逐張對照 `quality.md`，改檔案再推。重複到合格。
-4. 合格後，再推一個 commit，訊息包含 `[final]`。約 15–40 分鐘後，成品會出現在 Releases，標籤是 `my-video-編號`。
+4. 合格後，再推一個 commit，訊息包含 `[final]`。1 分鐘的影片約 6–10 分鐘後，成品會出現在 Releases，標籤是 `my-video-編號`。
 
 看不到圖片的話，要老實告訴使用者你沒辦法檢查畫面，請使用者看 sheet.jpg。
 

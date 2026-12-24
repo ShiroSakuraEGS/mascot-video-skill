@@ -1,0 +1,147 @@
+{
+ "title": "影片標題",
+ "speaker": "白櫻仔",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "scenery": false,
+ "theme": {
+  "font": "Chiron Hei HK",
+  "pixelFont": "Silkscreen",
+  "fontCss": "https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block",
+  "colors": {
+   "ink": "#2a1520",
+   "panel": "#fff7fa",
+   "muted": "#8a4a62",
+   "soft": "#ffc4da",
+   "accent": "#ff4f97",
+   "accent2": "#7fe9f2",
+   "particle": "#ff8fb8",
+   "pattern": "#ffffff"
+  },
+  "background": [
+   "#3a4a78",
+   "#c98a97"
+  ],
+  "pattern": "none",
+  "particles": "petals",
+  "transition": "glitch"
+ },
+ "images": {
+  "logo": "rig/logo.webp"
+ },
+ "voice": {
+  "id": "8eb10df73a6d4b2ca1eacbbae898eed0",
+  "model": "s3-pro-free",
+  "speed": 1.1,
+  "tempo": 1.16,
+  "pause": 0.16
+ },
+ "music": {
+  "file": "",
+  "end": null,
+  "gain": 0.85
+ },
+ "scenes": [
+  {
+   "id": "logo",
+   "character": false,
+   "hold": 1.5,
+   "lines": [],
+   "sfx": [
+    [
+     "pop",
+     0.08
+    ],
+    [
+     "jingle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "from": [
+    735,
+    1010,
+    1.5
+   ],
+   "to": "face",
+   "lines": [
+    {
+     "id": "a1",
+     "face": "shocked",
+     "text": [
+      "等一下，",
+      "先不要滑走！"
+     ],
+     "say": "等一下，先不要滑走！"
+    }
+   ]
+  },
+  {
+   "id": "point",
+   "view": "full",
+   "lines": [
+    {
+     "id": "b1",
+     "face": "smile",
+     "text": [
+      "我是白櫻仔，",
+      "今天只講一件事。"
+     ],
+     "say": "我是白樱仔，今天只讲一件事。"
+    },
+    {
+     "id": "b2",
+     "face": "happy",
+     "text": [
+      "換成你的重點，",
+      "一句只說一件事。"
+     ],
+     "say": "换成你的重点，一句只说一件事。"
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "view": [
+    736,
+    1250,
+    1.1
+   ],
+   "hold": 3,
+   "lines": [
+    {
+     "id": "z1",
+     "face": "happy",
+     "swap": [
+      [
+       1.2,
+       "wink"
+      ],
+      [
+       2.1,
+       "smile"
+      ]
+     ],
+     "up": 170,
+     "say": "记得追踪我，我们下次见！"
+    }
+   ],
+   "sfx": [
+    [
+     "done",
+     0.3
+    ]
+   ]
+  }
+ ],
+ "background": "rig/background.jpg"
+}

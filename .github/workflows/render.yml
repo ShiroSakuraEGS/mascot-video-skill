@@ -1,0 +1,65 @@
+name: 算影片
+on:
+  push:
+    paths: ['videos/**']
+  workflow_dispatch:
+    inputs:
+      video: { description: 'videos/ 裡的資料夾代號', required: true }
+      mode: { description: '預覽或成品', type: choice, options: [preview, final], default: preview }
+permissions:
+  contents: write
+concurrency:
+  group: render-${{ github.ref }}
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: { videos: '${{ steps.p.outputs.videos }}', mode: '${{ steps.p.outputs.mode }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        env: { BEFORE: '${{ github.event.before }}', VIDEO: '${{ inputs.video }}', MODE: '${{ inputs.mode }}' }
+        run: |
+          if [ -n "$VIDEO" ]; then names="$VIDEO"; mode="$MODE"
+          else
+            git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=$(git merge-base origin/main HEAD^ 2>/dev/null || git hash-object -t tree /dev/null)
+            names=$(git -c core.quotepath=off diff --name-only "$BEFORE" HEAD -- videos | cut -d/ -f2 | sort -u); mode=preview
+            if git log -1 --format=%B | grep -qF '[final]'; then mode=final; fi
+          fi
+          out=(); for n in $names; do
+            [[ "$n" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::資料夾代號只能用小寫英文、數字、連字號：$n"; exit 1; }
+            if [ -f "videos/$n/project.json" ]; then out+=("$n"); fi; done
+          echo "videos=$(printf '%s\n' "${out[@]}" | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
+  render:
+    needs: pick
+    if: needs.pick.outputs.videos != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { video: '${{ fromJSON(needs.pick.outputs.videos) }}' } }
+    env: { V: '${{ matrix.video }}', MODE: '${{ needs.pick.outputs.mode }}', PYTHONDONTWRITEBYTECODE: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy opencv-python-headless
+      - name: 算圖與檢查
+        id: go
+        env: { FISH_API_KEY: '${{ secrets.FISH_API_KEY }}', CHROME_NO_SANDBOX: '1', WORKERS: '3' }
+        run: |
+          set -o pipefail; mkdir -p "videos/$V/preview"
+          python .agents/skills/mascot-video/scripts/make.py "$MODE" "videos/$V" 2>&1 | tee "videos/$V/preview/report.txt"
+      - name: 發布成品
+        if: env.MODE == 'final'
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ matrix.video }}-${{ github.run_number }}' }
+        run: |
+          cd "videos/$V/out"; mv "$V-壓縮版.mp4" "$V-small.mp4"
+          gh release create "$TAG" "$V.mp4" "$V-small.mp4" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$V #$GITHUB_RUN_NUMBER" --notes "上傳社群用 $V.mp4，傳 LINE 用 $V-small.mp4。發布前請聽一次發音。"
+      - name: 把預覽和配音存回分支
+        if: always() && steps.go.conclusion != 'skipped'
+        run: |
+          d="videos/$V"; s="$d/sheet.jpg"; [ "$MODE" = final ] && s="$d/final.jpg"; if [ -f "$s" ]; then cp "$s" "$d/preview/sheet.jpg"; fi
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "$d/preview"; if [ -d "$d/voice/raw" ]; then git add "$d/voice/raw"; fi
+          git diff --cached --quiet && exit 0
+          git commit -qm "$V：更新${MODE}結果"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"

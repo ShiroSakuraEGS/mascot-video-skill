@@ -1,0 +1,140 @@
+{
+ "name": "白櫻仔",
+ "size": [
+  1504,
+  2687
+ ],
+ "neck": [
+  745,
+  1240
+ ],
+ "views": {
+  "face": [
+   745,
+   1071,
+   1.5
+  ],
+  "bust": [
+   770,
+   1100,
+   1.26
+  ],
+  "list": [
+   770,
+   1180,
+   1.26
+  ],
+  "full": [
+   752,
+   1343,
+   1.0
+  ]
+ },
+ "layers": [
+  {
+   "src": "bg.webp",
+   "box": [
+    0,
+    0,
+    1504,
+    2687
+   ],
+   "motion": "scenery"
+  },
+  {
+   "src": "body.webp",
+   "box": [
+    152,
+    1052,
+    1481,
+    2687
+   ],
+   "motion": "breathe"
+  },
+  {
+   "src": "handL.webp",
+   "box": [
+    70,
+    1086,
+    551,
+    2436
+   ],
+   "motion": "sway",
+   "pivot": [
+    430,
+    1640
+   ]
+  },
+  {
+   "faces": {
+    "smile": [
+     "head-smile.webp",
+     [
+      232,
+      163,
+      1254,
+      1254
+     ]
+    ],
+    "grin": [
+     "head-grin.webp",
+     [
+      232,
+      162,
+      1255,
+      1255
+     ]
+    ],
+    "heart": [
+     "head-heart.webp",
+     [
+      232,
+      161,
+      1253,
+      1294
+     ]
+    ],
+    "wink": [
+     "head-wink.webp",
+     [
+      233,
+      163,
+      1254,
+      1254
+     ]
+    ],
+    "pout": [
+     "head-pout.webp",
+     [
+      231,
+      163,
+      1255,
+      1255
+     ]
+    ]
+   },
+   "motion": "head"
+  },
+  {
+   "src": "handR.webp",
+   "box": [
+    1016,
+    1221,
+    1481,
+    2046
+   ],
+   "motion": "bob"
+  },
+  {
+   "src": "overlay.webp",
+   "box": [
+    0,
+    0,
+    1504,
+    2687
+   ],
+   "motion": "frame"
+  }
+ ],
+ "note": "聖誕毛衣造型，手上拿禮物和拐杖糖。bg 與 overlay 是聖誕街景、外框和 XMAS 字樣，非聖誕主題保持 scenery:false 就不會出現。"
+}

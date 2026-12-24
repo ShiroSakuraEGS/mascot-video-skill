@@ -1,0 +1,12 @@
+__pycache__/
+videos/*/frames/
+videos/*/stills/
+videos/*/out/
+videos/*/voice/*.wav
+videos/*/mix.wav
+videos/*/mouth.json
+videos/*/timeline.json
+videos/*/sheet.jpg
+videos/*/final.jpg
+.fish-audio-key
+.env

@@ -1,0 +1,104 @@
+{
+ "name": "白櫻仔",
+ "size": [
+  1472,
+  2622
+ ],
+ "neck": [
+  740,
+  1230
+ ],
+ "module": "face.js",
+ "views": {
+  "face": [
+   735,
+   1010,
+   1.32
+  ],
+  "bust": [
+   735,
+   1130,
+   1.16
+  ],
+  "list": [
+   735,
+   1230,
+   1.12
+  ],
+  "full": [
+   736,
+   1311,
+   1.0
+  ]
+ },
+ "layers": [
+  {
+   "src": "hairB.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "head"
+  },
+  {
+   "src": "neck.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "breathe"
+  },
+  {
+   "src": "cloth.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "breathe"
+  },
+  {
+   "src": "ears.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "head"
+  },
+  {
+   "src": "face.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "head"
+  },
+  {
+   "custom": "features",
+   "motion": "head"
+  },
+  {
+   "src": "hairF.webp",
+   "box": [
+    0,
+    0,
+    1472,
+    2622
+   ],
+   "motion": "head"
+  },
+  {
+   "custom": "over",
+   "motion": "head"
+  }
+ ]
+}

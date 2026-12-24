@@ -1,6 +1,6 @@
 ---
 name: mascot-video
-description: 用角色立繪製作會說話、有配音、字幕、表情和特效的短影片（白櫻仔影片的做法，主題不限）。只要使用者想做白櫻仔、吉祥物、AI 角色或 VTuber 風格角色出場的影片，例如宣傳片、祝福影片、活動預告、產品介紹、教學短片、IG Reels、限動、Shorts，或說「像之前白櫻仔那支影片」「讓角色開口說話」「幫我的角色做影片」，都要使用這個 skill，即使沒有說出名稱。也包含替現有的角色影片改台詞、換主題、加 QR、壓縮。Make short talking-mascot videos (voice, captions, expressions, effects) from character art; use for any promo, greeting, intro, Reels or Shorts video starring a mascot, VTuber or AI character.
+description: 用任何角色的圖製作會說話、有配音、字幕、表情和特效的短影片。角色和內容都由使用者指定，沒有預設。只要使用者想做吉祥物、AI 角色、VTuber、品牌角色或自創角色出場的影片，例如宣傳片、祝福影片、活動預告、產品介紹、教學短片、自我介紹、IG Reels、限動、Shorts，或說「讓角色開口說話」「幫我的角色做影片」「像之前那支角色影片」，都要使用這個 skill，即使沒有說出名稱。也包含替現有的角色影片改台詞、換主題、加 QR、壓縮。Make short talking-character videos (voice, captions, expressions, effects) from any character art the user supplies; use for any promo, greeting, intro, Reels or Shorts video starring a mascot, VTuber, brand or original character.
 ---
 
 # 角色短影片
@@ -13,11 +13,16 @@ description: 用角色立繪製作會說話、有配音、字幕、表情和特�
 
 ## 1. 先弄清楚
 
-從對話和專案資料夾找答案，只問缺少且會改變成品的事：
+這個 skill 只提供做法和品質，**不決定角色和內容**。下面三項沒給就要問，不要自己選，也不要沿用範例：
+
+1. **角色**：哪個角色、圖在哪裡、叫什麼名字。內附的角色只在使用者點名時用，並先讀它的 `CHARACTER.md`。
+2. **內容**：這支影片要說什麼、事實從哪裡來。
+3. **聲音**：內附角色有固定聲音。新角色請使用者選 Fish Audio 的聲音，或自己錄音。
+
+其他先從對話和專案資料夾找，只問缺少且會改變成品的：
 - 給誰看、看完要記得或去做什麼
 - 播放位置：Reels／限動用 1080×1920（預設），投影或 YouTube 用 1920×1080
-- 角色是誰：沒說就用內附的白櫻仔，平常主題用 `baiying-pink`（粉色毛衣，會眨眼、9 種表情，附 `logo.webp` 可當片頭），聖誕主題用 `baiying`；別的角色讀 `references/rig.md`
-- 署名、人名、網址、音樂檔
+- 主題色與氣氛、署名、網址、音樂檔、logo
 
 事實一律照使用者給的寫。產品或平台有哪些功能，沒有明確來源就先問，不要自己補：之前有支影片寫了平台還沒有的功能，整段配音和畫面都得重做。
 
@@ -40,14 +45,19 @@ description: 用角色立繪製作會說話、有配音、字幕、表情和特�
 
 ```bash
 python <skill>/scripts/make.py doctor            # 檢查環境，只需第一次
-python <skill>/scripts/make.py new videos/影片代號   # 代號用小寫英文、數字、連字號
+# 新角色：一張去背圖就能開始。座標是圖上的像素：兩眼中間、下巴
+python <skill>/scripts/make.py new videos/影片代號 --image 角色.png --name 角色名 --eyes 512,430 --chin 560
+# 內附角色：先用 rigs 看有哪些
+python <skill>/scripts/make.py new videos/影片代號 --rig 角色代號
 ```
+
+代號用小寫英文、數字、連字號。只有一張圖的角色不能換表情，要有眨眼和表情就需要更多圖，先跟使用者說清楚差別，做法見 `references/rig.md`。
 
 環境缺少 ffmpeg、Node 或 Chrome 而且裝不了時，不要改用別的方法做影片，品質會不一樣。改走 GitHub Actions：把專案檔案推上去，雲端會算好（見 repo 的 `AGENTS.md`）。
 
-接著改 `project.json` 和 `scenes.js`。**動手前先讀 `references/scenes.md`**，裡面有全部欄位和現成元件。有 `videos/self-intro/` 的話也打開看，那是使用者認可的成品，節奏、表情密度和畫面精緻度以它為準。
+接著改 `project.json` 和 `scenes.js`。**動手前先讀 `references/scenes.md`**，裡面有全部欄位和現成元件。有 `videos/self-intro/` 的話也打開看，那是合格的成品，參考它的節奏、變化密度和精緻度，不要沿用它的角色、台詞、配色和貼紙。
 
-視覺要跟著主題走：背景漸層、強調色、飄落物、轉場都換，再替最重要的一段設計一個這個主題才有的畫面，例如河川影片有像素小河和跳起來的魚。只換文字會看起來像套版。
+視覺要跟著角色和主題走：從角色圖取主色，背景漸層、強調色、飄落物、轉場都換，再替最重要的一段設計一個這個主題才有的畫面，例如河川影片有像素小河和跳起來的魚。只換文字會看起來像套版。
 
 ## 4. 配音
 

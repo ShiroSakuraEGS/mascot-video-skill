@@ -7,9 +7,11 @@
 
 | 欄位 | 說明 |
 |---|---|
+| `rig` | 內附角色的代號，`make.py rigs` 會列出。自己放 `rig/` 資料夾時留空 |
+| `character` | 只有一張圖的新角色：`{ image, name, eyes: [x, y], chin: y }`，第一次執行時自動建立 `rig/`。用 `make.py new --image` 時不用填 |
 | `speaker` | 對話框上的名字 |
 | `width` `height` `fps` | 直式 1080×1920；橫式 1920×1080 時角色自動靠右、文字在左 |
-| `scenery` | true 時顯示角色圖附的背景與外框（白櫻仔是聖誕街景）。橫式不支援 |
+| `scenery` | true 時顯示角色圖附的背景與外框。橫式不支援 |
 | `background` | 背景圖檔名，放在專案內；沒有就用漸層 |
 | `images` | `{ "名稱": "檔名" }`，給 `ui.photo` 用 |
 | `theme.colors` | `ink` 深色與外框、`panel` 卡片底、`muted` 次要字、`soft` 深底上的字、`accent`／`accent2` 錯位邊框與特效、`particle`、`pattern` |
@@ -18,17 +20,19 @@
 | `theme.particles` | `snow` `petals` `bubbles` `stars` `none` |
 | `theme.transition` | `glitch` `fade` `none` |
 | `theme.font` `fontCss` | 換字型兩個都要改；字型要有中文 500 和 700 字重 |
-| `voice` | Fish Audio 的聲音 `id`、`model`、`speed`，另有 `tempo`、`pause`。預設是白櫻仔的「活泼男童」。免費模型名稱會變，出現 402 時看錯誤訊息建議的名稱 |
+| `voice` | Fish Audio 的聲音 `id`、`model`、`speed`，另有 `tempo`、`pause`。內附角色會自動填；新角色由使用者選，`model` 可用 `s3-pro-free`。免費模型名稱會變，出現 402 時看錯誤訊息建議的名稱 |
 | `music` | `file`、`end` 或 `start`、`gain` |
 
 `muted` 是放在 `panel` 上的字，兩者對比要夠。
+
+沒填的 `speaker`、`voice`、`theme`、`background` 會在執行時從角色的 `character.json` 補上；角色也沒有就用中性配色。
 
 ## 2. 場景欄位
 
 | 欄位 | 說明 |
 |---|---|
 | `id` | 對應 scenes.js 的鍵 |
-| `view` 或 `from`／`to` | 鏡位名稱（`face` `bust` `list` `full`）或 `[x, y, 倍率]`，座標是角色圖上的位置 |
+| `view` 或 `from`／`to` | 鏡位名稱（`face` `bust` `list` `full` `end`）或 `[x, y, 倍率]`，座標是角色圖上的位置 |
 | `move` | 幾秒內移完；不填就在整場慢慢移 |
 | `lines` | `id`、`face`、`text`（每行一個字串；有片尾卡時省略）、`say`、`gap`（句後停頓，預設 0.3）、`recorded`、`swap`（句中換表情，`[[秒, "表情"]]`）、`mute`（只出字幕不配音，填秒數）、`speaker` 加 `other: true`（另一個人說話：深色框、名牌在右） |
 | `hold` | 最後一句後多停幾秒，片尾建議 2 以上 |
@@ -38,7 +42,7 @@
 | `dialogY` | 對話框上緣位置，0–1 |
 | `sfx` | `[["pop", 1.2]]`，秒數從這場開始算。`pop` `drop` `jingle` `done` `wonder` `whoosh`；換場的 whoosh 會自動加 |
 
-表情：`baiying` 有 `smile` `grin` `heart` `wink` `pout`；`baiying-pink` 有 `normal` `smile` `happy` `angry` `sad` `shocked` `blush` `smug` `wink`，搭配的背景圖是 `rig/background.jpg`。
+表情：`face` 能填什麼看角色的 `rig/CHARACTER.md`。只有一張圖的角色不用填。
 
 ## 3. scenes.js 寫法
 
@@ -60,7 +64,7 @@ export default {
 
 | 元件 | 用途 |
 |---|---|
-| `ui.logo(k, 名稱)` | 開場 logo：彈出、爆開、閃光。那場設 `character: false`、`hold: 1.5`、`lines: []` |
+| `ui.logo(k, 名稱)` | 開場 logo：彈出、爆開、閃光。通常直接加一場 `{ "id": "logo", "logo": "圖片名稱", "character": false, "hold": 1.5, "lines": [] }`，圖片放 `images` |
 | `ui.big(k, [[字, 字級, 顏色?], …], y?)` | 開場大字，一行一行彈出，字級 84–112，最多 3 行 |
 | `ui.hearts(k, 數量?)` | 愛心從臉的兩側冒出 |
 | `ui.sticker(k, id, draw, x, y, { rot, size, label })` | 貼紙，自動加白邊和晃動。`draw(g)` 以 (0,0) 為中心畫在約 300×300 內。直式不擋臉的位置：左上 `175, 330`、右上 `905, 340`、左中 `165, 1080`、右中 `925, 1070`。咖啡、雞翅、書、靶紙的畫法見 `videos/self-intro/scenes.js` |
@@ -71,7 +75,7 @@ export default {
 | `ui.sprite(列, x, y, 格子大小, [顏色])` | 像素圖示，`.` 透明、`1` 第一色 |
 | `ui.burst(k, x?, y?)`、`ui.confetti(k)` | 爆開、落下的彩色方塊 |
 | `ui.qr(網址, x, y, 大小)` | QR，已含白邊。直式建議 280 以上 |
-| `ui.endcard(k, { kicker, title, sub, url, urlText, sign })` | 片尾卡，`url` 會帶 QR，`urlText` 可改成顯示帳號名；帶 QR 的卡比較高，會擋到嘴巴時，那場用 `"view": [736, 1250, 1.1]`，台詞加 `"up": 170` 讓角色上移（倍率 1.0 沒有上移空間）；`kicker` 用像素字型，只能放英文數字 |
+| `ui.endcard(k, { kicker, title, sub, url, urlText, sign })` | 片尾卡，`url` 會帶 QR，`urlText` 可改成顯示帳號名；那場用 `"view": "end"`，臉會在卡片上方；沒有 QR 的卡很矮，用 `full` 就好；`kicker` 用像素字型，只能放英文數字 |
 | `ui.box`、`ui.text`、`ui.pop` | 自己組卡片。`ui.text` 給 `max` 會自動縮字 |
 
 ## 5. 自己畫的規則

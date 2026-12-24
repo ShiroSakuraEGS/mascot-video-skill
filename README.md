@@ -1,8 +1,10 @@
 # 角色短影片 skill
 
-讓 Muse、Grok、Claude 等 AI 助手用同一套角色、聲音和程式，做出品質一致的白櫻仔短影片。
+把任何角色圖做成會說話的短影片，有配音、字幕、特效和音樂。Muse、Grok、Claude 等 AI 助手都照同一套流程和品質標準做。
 
-![合格範例](videos/self-intro/preview/sheet.jpg)
+**角色和內容每次由你指定。** 下圖只是範例。
+
+![範例影片的畫面](videos/self-intro/preview/sheet.jpg)
 
 ## 第一次設定
 
@@ -15,8 +17,10 @@
 
 先讓 Muse 或 Grok 能讀寫這個 repo（連接 GitHub，或在 repo 資料夾裡開 Muse Code、Grok Build），再貼這段：
 
-> 讀這個 repo 的 AGENTS.md，照裡面的流程幫我做一支白櫻仔影片。
-> 主題：＿＿　給誰看：＿＿　看完要做什麼：＿＿　長度：約 30 秒
+> 讀這個 repo 的 AGENTS.md，照裡面的流程幫我做一支角色短影片。
+> 角色：＿＿（名字，附去背圖；或內附角色的代號）
+> 聲音：＿＿（Fish Audio 聲音網址，或我自己錄音）
+> 內容：＿＿　給誰看：＿＿　看完要做什麼：＿＿　長度：約 30 秒
 > 先給我看腳本，我同意後再配音和算圖。交付前照 quality.md 逐條檢查。
 
 背景音樂放在 `videos/<代號>/music.mp3`。
@@ -34,6 +38,7 @@
 |---|---|
 | `AGENTS.md` | AI 助手的入口 |
 | `.agents/skills/mascot-video/` | skill 本體：流程、元件、品質標準、角色、程式 |
-| `videos/self-intro/` | 完整範例，白櫻仔自我介紹 |
+| `videos/self-intro/` | 完整範例：一支自我介紹影片 |
+| `.agents/skills/mascot-video/assets/rigs/` | 內附角色，每個都有自己的 `CHARACTER.md` |
 
-角色圖、logo 和音樂的權利屬於白櫻仔的創作者。
+內附的白櫻仔角色圖、logo 和範例音樂，權利屬於創作者，只在做白櫻仔的影片時使用。

@@ -1,0 +1,37 @@
+{
+ "speaker": "白櫻仔",
+ "voice": {
+  "id": "8eb10df73a6d4b2ca1eacbbae898eed0",
+  "model": "s3-pro-free",
+  "speed": 1.1,
+  "tempo": 1.16,
+  "pause": 0.16
+ },
+ "theme": {
+  "font": "Chiron Hei HK",
+  "pixelFont": "Silkscreen",
+  "fontCss": "https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block",
+  "colors": {
+   "ink": "#2a1520",
+   "panel": "#fff7fa",
+   "muted": "#8a4a62",
+   "soft": "#ffc4da",
+   "accent": "#ff4f97",
+   "accent2": "#7fe9f2",
+   "particle": "#ff8fb8",
+   "pattern": "#ffffff"
+  },
+  "background": [
+   "#3a4a78",
+   "#c98a97"
+  ],
+  "pattern": "none",
+  "particles": "petals",
+  "transition": "glitch"
+ },
+ "background": "rig/background.jpg",
+ "images": {
+  "logo": "rig/logo.webp"
+ },
+ "logo": "logo"
+}

@@ -7,21 +7,24 @@ root = pathlib.Path(sys.argv[1]); P = json.loads((root / 'project.json').read_te
 rows = []; bad = lambda m: rows.append(('✗', m)); warn = lambda m: rows.append(('！', m)); ok = lambda m: rows.append(('✓', m))
 def test(c, good, fail, f=bad): ok(good) if c else f(fail)
 lines = [l for s in P['scenes'] for l in s['lines']]
+test(P.get('speaker'), '有角色名字', '沒有 speaker，請問使用者角色叫什麼')
 # 表情
 if RIG.get('module'):
     js = (root / 'rig' / RIG['module']).read_text('utf-8'); blk = js[js.index('export const FACES'):]; blk = blk[:blk.index('\n};')]; faces = set(re.findall(r'(\w+): \{', blk))
 else: faces = {f for l in RIG['layers'] for f in l.get('faces', {})}
 if faces:
     used = [f for l in lines for f in [l.get('face'), *[x[1] for x in l.get('swap', [])]] if f]; miss = sorted(set(used) - faces)
+    none = [l['id'] for l in lines if not l.get('face')]; test(not none, '每句都有表情', f'沒填表情：{none}，可用 {sorted(faces)}')
     test(not miss, f'表情都存在（用了 {len(set(used))} 種）', f'角色沒有這些表情：{miss}，可用 {sorted(faces)}')
     test(len(set(used)) >= min(3, len(faces), len(lines)), '表情有變化', '表情太單調，至少用 3 種', warn)
 # 字幕
 width = lambda s: sum(1 if unicodedata.east_asian_width(c) in 'WF' else .55 for c in s)
 long = [(l['id'], t) for l in lines for t in l.get('text', []) if width(t) > 15]; many = [l['id'] for l in lines if len(l.get('text', [])) > 2]
 test(not long and not many, '字幕長度適中', f'字幕太長（每行約 13 字、最多 2 行）：{long + many}')
-emo = [l['id'] for l in lines if re.search('[\U0001F000-\U0001FAFF]', ''.join(l.get('text', [])))]; test(not emo, '字幕沒有 emoji', f'字幕有 emoji，每台電腦畫出來不同，建議改用 ui.hearts 或貼紙：{emo}', warn)
+emo = [l['id'] for l in lines if re.search('[\U0001F000-\U0001FAFF]', ''.join(l.get('text', [])))]; test(not emo, '字幕沒有 emoji', f'字幕有 emoji，每台電腦畫出來不同，建議改用 貼紙：{emo}', warn)
 nosay = [l['id'] for l in lines if not l.get('say') and not l.get('recorded') and not l.get('mute')]; test(not nosay, '每句都有 say', f'缺少 say（給配音念的簡體文字）：{nosay}')
 trad = [l['id'] for l in lines if re.search('[這們說話個來時對還沒會為麼聽讓點過開關東給體實發現學習覺]', l.get('say') or '')]; test(not trad, 'say 是簡體', f'say 要用簡體，念得比較準：{trad}', warn)
+ph = [w for w in ('開場第一句', '重點的台詞', '開場大字', '片尾標題', '结尾的台词') if w in JS + json.dumps(P, ensure_ascii=False)]; test(not ph, '範本文字都換掉了', f'還留著範本文字：{ph}')
 # 畫面規則
 rnd = re.findall(r'Math\.random|Date\.now|new Date|performance\.now|setTimeout', JS); test(not rnd, 'scenes.js 只依時間作畫', f'scenes.js 不能用 {set(rnd)}，接縫會跳動；隨機請用 ui.rng(固定數字)')
 def lum(h): return sum(w * (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4) for w, c in zip((.2126, .7152, .0722), (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))))

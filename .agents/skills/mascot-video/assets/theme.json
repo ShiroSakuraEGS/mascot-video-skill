@@ -1,0 +1,22 @@
+{
+ "font": "Chiron Hei HK",
+ "pixelFont": "Silkscreen",
+ "fontCss": "https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block",
+ "colors": {
+  "ink": "#1f2430",
+  "panel": "#f7f8fb",
+  "muted": "#566074",
+  "soft": "#dbe6ff",
+  "accent": "#3f7bff",
+  "accent2": "#ffd34d",
+  "particle": "#ffffff",
+  "pattern": "#ffffff"
+ },
+ "background": [
+  "#6f8fd6",
+  "#dfe8fb"
+ ],
+ "pattern": "dots",
+ "particles": "none",
+ "transition": "fade"
+}

@@ -23,7 +23,9 @@ def call(url, data, headers):
     except urllib.error.HTTPError as e: raise RuntimeError(f'Fish Audio {e.code}: {e.read()[:300].decode(errors="replace")}') from None
 
 def tts(l):
-    v = P['voice']; say = l.get('say') or ''.join(l['text'])
+    v = P['voice']
+    if not v.get('id') and not l.get('recorded') and not l.get('mute'): sys.exit('project.json 沒有 voice.id：請使用者選聲音（fish.audio 上該聲音網址最後一段），或自己錄音、先用 --silent')
+    say = l.get('say') or ''.join(l['text'])
     f, h = raw / (l['id'] + '.mp3'), raw / (l['id'] + '.hash')
     if l.get('mute'): return
     if l.get('recorded'):

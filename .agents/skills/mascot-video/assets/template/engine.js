@@ -178,7 +178,7 @@ function transition(t) {
     for (let i = 0; i < 13; i++) { const y = r() * H, h = (30 + r() * 130) * U, o = (r() - 0.5) * 260 * U * p; g.drawImage(tc, 0, y, W, h, o, y, W, h); if (r() < 0.45) { g.globalAlpha = 0.5 * p; g.fillStyle = r() < 0.5 ? C.accent : C.accent2; g.fillRect(o > 0 ? 0 : W - 90 * U, y, (90 + r() * 200) * U, h * 0.3); g.globalAlpha = 1; } }
   }
 }
-const view = (v) => (typeof v === 'string' ? RIG.views[v] || (() => { throw Error('unknown view ' + v); })() : v);
+const view = (v) => (typeof v === 'string' ? RIG.views[v] || (v === 'end' && RIG.views.full) || (() => { throw Error('unknown view ' + v); })() : v);
 const popAt = (k) => (k < 0 || k > 0.38 ? 1 : 1 + Math.sin((k / 0.38) * Math.PI) * 0.07 * (1 - (k / 0.38) * 0.4));
 let hooks = {};
 function drawFrame(t) {
@@ -199,6 +199,7 @@ function drawFrame(t) {
     ctx.map = camera(cam, t, { face: now[1], prev: ev[ei - 1]?.[1], since: t - now[0], pop: popAt(t - now[0]), lift: hop });
   }
   particles(t, true);
+  if (def.logo) ui.logo(k, def.logo, def.veil);
   h.front?.(ui, ctx);
   if (line && dl.text) dialog(t - line.start, line.dur, dl.text, def.dialogY != null ? def.dialogY * H : undefined, dl);
   h.top?.(ui, ctx);

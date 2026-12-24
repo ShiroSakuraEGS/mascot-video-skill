@@ -19,6 +19,7 @@ if faces:
 width = lambda s: sum(1 if unicodedata.east_asian_width(c) in 'WF' else .55 for c in s)
 long = [(l['id'], t) for l in lines for t in l.get('text', []) if width(t) > 15]; many = [l['id'] for l in lines if len(l.get('text', [])) > 2]
 test(not long and not many, '字幕長度適中', f'字幕太長（每行約 13 字、最多 2 行）：{long + many}')
+emo = [l['id'] for l in lines if re.search('[\U0001F000-\U0001FAFF]', ''.join(l.get('text', [])))]; test(not emo, '字幕沒有 emoji', f'字幕有 emoji，每台電腦畫出來不同，建議改用 ui.hearts 或貼紙：{emo}', warn)
 nosay = [l['id'] for l in lines if not l.get('say') and not l.get('recorded') and not l.get('mute')]; test(not nosay, '每句都有 say', f'缺少 say（給配音念的簡體文字）：{nosay}')
 trad = [l['id'] for l in lines if re.search('[這們說話個來時對還沒會為麼聽讓點過開關東給體實發現學習覺]', l.get('say') or '')]; test(not trad, 'say 是簡體', f'say 要用簡體，念得比較準：{trad}', warn)
 # 畫面規則

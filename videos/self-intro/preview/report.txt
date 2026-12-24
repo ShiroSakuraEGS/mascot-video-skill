@@ -12,6 +12,7 @@ mix.wav 59.87 s
 ✓ 表情都存在（用了 9 種）
 ✓ 表情有變化
 ✓ 字幕長度適中
+！ 字幕有 emoji，每台電腦畫出來不同，建議改用 ui.hearts 或貼紙：['b1', 'e3']
 ✓ 每句都有 say
 ✓ say 是簡體
 ✓ scenes.js 只依時間作畫
@@ -26,7 +27,33 @@ mix.wav 59.87 s
 ✓ 說話時音樂低 11 dB
 
 機器檢查通過。畫面仍要自己打開總表逐張看，標準在 references/quality.md
-→ render.mjs --stills
-33 張，12 秒
-sheet.jpg 時間：0.4 1.3 2.0 3.0 5.5 5.7 6.4 7.5 9.4 12.2 15.7 17.4 19.2 19.4 20.0 23.2 27.1 30.1 33.6 33.9 34.5 36.5 38.3 40.1 42.5 43.4 43.4 44.1 47.4 49.3 52.8 56.2 59.6
-打開 /home/runner/work/mascot-video-skill/mascot-video-skill/videos/self-intro/sheet.jpg 逐張看
+→ render.mjs --out /home/runner/work/mascot-video-skill/mascot-video-skill/videos/self-intro/out/self-intro.mp4 --small
+494/1796
+1064/1796
+1648/1796
+1796 張，146 秒
+self-intro.mp4  1080x1920  1796/1796 格  59.9 秒  54.5 MB  響度 -14.0 LUFS  峰值 -1.4 dBFS
+self-intro-壓縮版.mp4  1080x1920  1796/1796 格  59.9 秒  13.5 MB  響度 -14.0 LUFS  峰值 -1.2 dBFS
+檢查總表 /home/runner/work/mascot-video-skill/mascot-video-skill/videos/self-intro/final.jpg，全部 294 秒
+→ check.py /home/runner/work/mascot-video-skill/mascot-video-skill/videos/self-intro/out/self-intro.mp4
+✓ 表情都存在（用了 9 種）
+✓ 表情有變化
+✓ 字幕長度適中
+！ 字幕有 emoji，每台電腦畫出來不同，建議改用 ui.hearts 或貼紙：['b1', 'e3']
+✓ 每句都有 say
+✓ say 是簡體
+✓ scenes.js 只依時間作畫
+✓ ink/panel 對比足夠
+✓ muted/panel 對比足夠
+✓ soft/ink 對比足夠
+✓ 片長 59.9 秒
+✓ 時間軸與腳本一致
+✓ 角色在 2.5 秒內出現
+✓ 片尾有停留
+✓ 混音長度正確
+✓ 說話時音樂低 11 dB
+✓ 1080×1920，1796 格，有聲音
+✓ 響度 -14.0 LUFS、峰值 -1.4 dBFS
+✓ QR 掃得到且網址正確
+
+機器檢查通過。畫面仍要自己打開總表逐張看，標準在 references/quality.md

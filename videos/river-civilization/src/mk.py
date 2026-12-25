@@ -2,7 +2,7 @@ import json
 ph=lambda *p:''.join(f'<|phoneme_start|>{x}<|phoneme_end|>' for x in p)
 L=lambda i,face,text,say,**k:{'id':i,'face':face,'text':text,'say':say,**k}
 S=[
- {'id':'cafe','from':'cafeA','to':'cafeB','hold':.3,'lines':[
+ {'id':'cafe','hold':.3,'lines':[
   L('a1','happy',['早安，我是翠鳥河川活動速報的','虛擬速報員，翠羽姐姐。'],'[happy]早安！我是翠鸟河川活动速报的虚拟速报员，翠羽姐姐。',swap=[[1.0,'normal']],gap=.35),
   L('a2','wink',['今天想跟你聊一件小事：','河流和我們的生活。'],'[relaxed]今天想跟你聊一件小事：河流和我们的生活。',swap=[[1.1,'normal']])]},
  {'id':'map','character':False,'hold':.3,'lines':[
@@ -24,16 +24,16 @@ S=[
   L('e1','normal',['到了現在，','我們喝的水、吃的米、'],'到了现在，我们喝的水、吃的米、',gap=.12),
   L('e2','happy',['週末散步的河濱公園，','都還和河流連在一起。'],'周末散步的河滨公园，都还和河流连在一起。',gap=.4),
   L('e3','closed',['只是太習慣了，','常常沒注意到它。'],'[relaxed]只是太习惯了，常常没注意到它。')]},
- {'id':'site','from':'padA','to':'padB','hold':.4,'lines':[
+ {'id':'site','hold':.4,'lines':[
   L('f1','normal',['如果想帶孩子認識家附近的河，','我先飛去幫你看過了。'],'[happy]如果想带孩子认识家附近的河，我先飞去帮你看过了。',swap=[[2.6,'wink']],gap=.35),
   L('f2','normal',['翠鳥整理了','開放報名的河川活動，'],'翠鸟整理了开放报名的河川活动，',gap=.2),
   L('f3','happy',['什麼時候、在哪裡、','要不要費用，都寫清楚了。'],'什么时候、在哪里、要不要费用，都写清楚了。',swap=[[1.6,'normal']])]},
- {'id':'end','from':'waveA','to':'waveB','hold':3,'lines':[
+ {'id':'end','hold':3,'lines':[
   L('g1','normal',['你家附近有一條','什麼樣的河呢？'],'[happy]你家附近有一条什么样的河呢？',gap=.3),
   L('g2','wink',['留言告訴我。'],'[happy]留言告诉我。',gap=.35),
   L('g3','happy',['河面見！'],'[excited]河面见！',swap=[[1.6,'normal']])]},
 ]
-P={'title':'河流和我們的生活','speaker':'翠羽姐姐','rig':'','width':1080,'height':1920,'fps':30,'scenery':False,'images':{'cafe':'rig/cafe.jpg','site':'site.webp','river':'river.webp','logo':'logo.webp'},
+P={'title':'河流和我們的生活','speaker':'翠羽姐姐','rig':'','width':1080,'height':1920,'fps':30,'scenery':False,'images':{'cafe':'rig/cafe.jpg','site':'site.webp','logo':'logo.webp'},
  'voice':{'id':'1593f893ae4943448d0123ed72b28524','model':'s3-pro-free','speed':1.0},
  'music':{'file':'music.mp3','end':79.9,'gain':.85},
  'theme':{'font':'Chiron Hei HK','pixelFont':'Silkscreen','fontCss':'https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block',

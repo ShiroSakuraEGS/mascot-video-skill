@@ -9,7 +9,6 @@
  "images": {
   "cafe": "rig/cafe.jpg",
   "site": "site.webp",
-  "river": "river.webp",
   "logo": "logo.webp"
  },
  "voice": {
@@ -47,8 +46,6 @@
  "scenes": [
   {
    "id": "cafe",
-   "from": "cafeA",
-   "to": "cafeB",
    "hold": 0.3,
    "lines": [
     {
@@ -253,8 +250,6 @@
   },
   {
    "id": "site",
-   "from": "padA",
-   "to": "padB",
    "hold": 0.4,
    "lines": [
     {
@@ -302,8 +297,6 @@
   },
   {
    "id": "end",
-   "from": "waveA",
-   "to": "waveB",
    "hold": 3,
    "lines": [
     {

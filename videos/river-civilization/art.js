@@ -1,5 +1,6 @@
 // 手繪風插畫：全部用 canvas 畫，位置只由時間決定。座標以 1080×1920 為準。
 import { LAND, TAIWAN } from './geo.js';
+import { RIVERS } from './rivers.js';
 const INK = '#0B3B52', TAU = 6.2832, sin = Math.sin, cos = Math.cos;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), es = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, eo = (x) => 1 - Math.pow(1 - cl(x), 3), mix = (a, b, k) => a + (b - a) * k;
 const bk = (x) => { x = cl(x); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); };
@@ -44,12 +45,28 @@ const coneHat = (g) => { P(g, 'M-66 -14Q0 -28 70 -14L8 -74Q2 -78 -4 -74Z', '#e6c
 /* ========== 1. 文明地圖 ========== */
 const merc = (la) => (Math.log(Math.tan(Math.PI / 4 + (la * Math.PI) / 360)) * 180) / Math.PI;
 const land = new Path2D(); for (const r of LAND) { r.forEach(([x, y], i) => (i ? land.lineTo(x, -merc(y)) : land.moveTo(x, -merc(y)))); land.closePath(); }
-const RIV = [
-  { n: '尼羅河', c: '#1597C9', lab: [150, 20], l: [[[31.6, 3], [31, 7], [30.5, 9.5], [32.5, 13], [32.5, 15.6], [33.9, 17.7], [33.3, 19.5], [31.4, 18], [30.5, 19.4], [31.3, 21.8], [32.9, 24.1], [32.7, 26.2], [31.2, 27.2], [30.9, 29], [31.2, 30.1], [30.4, 31.4]], [[31.2, 30.1], [31.8, 31.5]]] },
-  { n: '兩河流域', c: '#17BEBB', lab: [40, -150], l: [[[39, 39.3], [38.3, 37.4], [38, 36.5], [39, 35.9], [40.2, 35.3], [41, 34.4], [42.8, 33.6], [43.8, 33.2], [44.4, 32.5], [45.3, 31.3], [47.4, 31], [48.5, 29.95]], [[40.2, 37.9], [42.2, 37.3], [43.1, 36.35], [43.7, 35], [44.4, 33.3], [45.8, 32.5], [47.4, 31]]] },
-  { n: '印度河', c: '#1597C9', lab: [-20, 160], l: [[[81.5, 31.3], [79, 33], [77.5, 34.2], [75, 35.3], [72.9, 35.1], [72.2, 33.9], [71.5, 32.5], [70.9, 31], [70.8, 29.5], [68.9, 27.7], [68, 26.5], [68.3, 25.4], [67.8, 24.2]]] },
-  { n: '黃河', c: '#E0A526', lab: [-40, 150], l: [[[96, 34.8], [98.5, 34.7], [100.3, 33.8], [101.8, 33.6], [100.9, 34.9], [101.5, 35.9], [103.8, 36.1], [105.2, 37.5], [106.3, 38.5], [106.8, 39.8], [107.5, 40.8], [110, 40.6], [111.1, 40.2], [110.9, 39], [110.5, 37.5], [110.3, 35.6], [110.3, 34.6], [112.5, 34.85], [114.3, 34.9], [117, 36.7], [119.1, 37.8]]] },
+// 四張局部圖：box=畫面位置，c=中心[經度, 緯度]，s=每度幾 px。河道是真實座標（rivers.js），方向一律上游 → 出海口
+const PANELS = [
+  { n: '尼羅河', box: [40, 120, 364, 884], c: [31.1, 19.2], s: 25.2, rivers: [['blue', 0.6], ['nile', 1]], col: '#1597C9', title: [27.9, 13.6], labels: [['地中海', 28.6, 33.5, 1], ['紅海', 36.7, 22.6, 1], ['埃及', 28.2, 26.4]] },
+  { n: '兩河流域', box: [424, 120, 616, 282], c: [44.6, 33], s: 21, rivers: [['tigris', 1], ['euphrates', 1], ['shatt', 1]], col: '#17BEBB', title: [36, 29.1], labels: [['底格里斯河', 49.3, 34.5], ['幼發拉底河', 39.4, 32.1], ['波斯灣', 51.4, 28.5, 1]] },
+  { n: '印度河', box: [424, 421, 616, 282], c: [74, 29.4], s: 17.4, rivers: [['indus', 1]], col: '#1597C9', title: [62.8, 34.2], peaks: [[78.5, 30.6], [81, 29.6], [83.6, 28.7], [86.2, 28], [88.8, 27.8]], labels: [['喜馬拉雅山', 84.6, 31.4], ['阿拉伯海', 62.6, 23.6, 1], ['印度', 78.4, 24.4]] },
+  { n: '黃河', box: [424, 722, 616, 282], c: [108.2, 37.2], s: 21.6, rivers: [['huang', 1]], col: '#E0A526', title: [99.6, 40.3], labels: [['黃土', 108.7, 38], ['高原', 108.7, 36.6], ['渤海', 120.1, 39, 1]] },
 ];
+const mid = (q, p) => { const L = [0]; for (let i = 1; i < q.length; i++) L.push(L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1])); const T = L[L.length - 1], d = cl(p) * T; let i = 1; while (i < q.length - 1 && L[i] < d) i++; const f = (d - L[i - 1]) / (L[i] - L[i - 1] || 1), a = q[Math.max(0, i - 2)], b = q[Math.min(q.length - 1, i + 2)]; return { x: mix(q[i - 1][0], q[i][0], f), y: mix(q[i - 1][1], q[i][1], f), a: Math.atan2(b[1] - a[1], b[0] - a[0]), T }; };
+function panelMap(ui, v, q, t, green) {
+  const { g } = ui, [bx, by, w, h] = v.box, s = v.s, X = (lo) => w / 2 + (lo - v.c[0]) * s, Y = (la) => h / 2 + (merc(v.c[1]) - merc(la)) * s;
+  at(g, bx + w / 2, by + h / 2, bk(q / 0.35), () => { g.translate(-w / 2, -h / 2); const fr = rr(0, 0, w, h, 30); g.save(); g.shadowColor = 'rgba(11,59,82,.35)'; g.shadowBlur = 24; g.shadowOffsetY = 10; P(g, fr, '#bfe3ea', 0); g.restore(); g.save(); g.clip(fr);
+    g.save(); g.translate(X(0), Y(0)); g.scale(s, s); g.lineJoin = 'round'; g.lineWidth = 14 / s; g.strokeStyle = 'rgba(255,255,255,.6)'; g.stroke(land); g.fillStyle = '#f7ebcf'; g.fill(land); g.lineWidth = 3.5 / s; g.strokeStyle = '#8a6b45'; g.stroke(land); g.restore();
+    for (const [a, b] of v.peaks || []) at(g, X(a), Y(b), 0.5, () => { P(g, 'M-46 26L0 -40L46 26Z', '#a9b7a8', 6, '#5f7468'); P(g, 'M-14 -20L0 -40L14 -20L4 -12L-4 -20Z', '#fff', 0); });
+    const p = es((q - 0.2) / 0.9); let main;
+    for (const [id, wd] of v.rivers) RIVERS[id].forEach((l, j) => { const pts = l.map(([a, b]) => [X(a), Y(b)]), d = poly(pts, false), T = mid(pts, 1).T, late = j || id === 'shatt' ? cl((p - 0.75) * 4) : p; if (late <= 0) return; g.save(); g.lineCap = g.lineJoin = 'round'; g.setLineDash([T * late, T * 2 + 50]);
+      if (green > 0) { g.strokeStyle = `rgba(110,176,74,${0.5 * green})`; g.lineWidth = 34 * wd; g.stroke(d); } g.strokeStyle = '#fff'; g.lineWidth = 15 * wd; g.stroke(d); g.strokeStyle = v.col; g.lineWidth = 8.5 * wd; g.stroke(d); g.restore();
+      if (wd === 1 && !j && id !== 'shatt') (main ||= []).push([pts, T]); });
+    // 箭頭沿著河往下游走，看得出流向
+    if (p >= 1) for (const [pts, T] of main) { const n = Math.max(2, Math.round(T / 190)); for (let i = 0; i < n; i++) { const f = (t * 42 / T + i / n) % 1, m = mid(pts, f), al = cl(f * 8) * cl((1 - f) * 8); g.save(); g.globalAlpha *= al; g.translate(m.x, m.y); g.rotate(m.a); P(g, 'M-11 -13L15 0L-11 13L-4 0Z', '#0B3B52', 4, '#fff'); g.restore(); } }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const [n, a, b, sea] of v.labels) { g.font = `700 34px ${ui.SANS}`; g.lineWidth = 8; g.strokeStyle = sea ? '#e3f4f6' : '#fdf6e3'; g.strokeText(n, X(a), Y(b)); g.fillStyle = sea ? '#1f6f8f' : '#6b4f2e'; g.fillText(n, X(a), Y(b)); }
+    g.restore(); P(g, fr, null, 7); pill(ui, q - 0.15, v.n, X(v.title[0]), Y(v.title[1]), 44, v.col === '#E0A526' ? '#8a5a06' : '#0B4F6C'); });
+}
 const wave3 = (g, c) => { for (let i = 0; i < 3; i++) { g.lineWidth = 15; g.lineCap = 'round'; g.strokeStyle = c; g.stroke(new Path2D(`M-62 ${-34 + i * 34}q16 -22 31 0t31 0t31 0t31 0`)); } };
 const wheat = (g) => { for (const [x, r, s] of [[-26, -0.22, 0.86], [26, 0.22, 0.86], [0, 0, 1]]) at(g, x, 62, s, () => { g.lineWidth = 7; g.strokeStyle = '#7c9a3b'; g.stroke(new Path2D('M0 0L0 -70')); for (let i = 0; i < 5; i++) for (const d of [-1, 1]) P(g, `M0 ${-60 - i * 15}q${d * 20} -2 ${d * 16} -24q${d * -16} 4 ${d * -16} 24z`, '#f0bf45', 3.5); P(g, 'M0 -134q-9 -14 0 -28q9 14 0 28z', '#f0bf45', 3.5); }, r); };
 const hut = (g) => { P(g, 'M-48 58V-8H48V58Z', '#f3dcb2'); P(g, 'M-68 -4L0 -66L68 -4Z', '#d98a4e'); P(g, 'M-14 58V18Q0 4 14 18V58Z', '#7a4a30'); };
@@ -64,18 +81,15 @@ export function map(ui, { k, t, at: A, dur }) {
   g.fillStyle = '#f4e6c8'; g.fill(land); g.lineWidth = 3.5 / s; g.strokeStyle = '#8a6b45'; g.stroke(land); g.restore();
   // 紙的質感：固定斑點
   const r = rng(11); for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(138,107,69,${0.03 + r() * 0.05})`; g.beginPath(); g.arc(r() * W, r() * H, 2 + r() * 7, 0, TAU); g.fill(); }
-  const D = dur(1), on = [0.02, 0.24, 0.56, 0.78].map((f) => A(1) - f * D);
-  RIV.forEach((v, i) => {
-    const q = on[i], p = es(q / 0.75);
-    for (const l of v.l) { const pts = l.map(([a, b]) => [X(a), Y(b)]), d = smooth(pts); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = 'rgba(138,107,69,.55)'; g.lineWidth = 5; g.stroke(d); if (p <= 0) continue; const len = 1400; g.save(); g.setLineDash([len * p, len * 3]);
-      if (A(2) > 0) { g.strokeStyle = `rgba(110,176,74,${0.55 * es(A(2) / 0.8)})`; g.lineWidth = 40; g.stroke(d); }
-      g.strokeStyle = '#fff'; g.lineWidth = 22; g.stroke(d); g.strokeStyle = v.c; g.lineWidth = 12; g.stroke(d); g.setLineDash([12, 34]); g.lineDashOffset = -t * 46; g.globalAlpha = p; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3.5; g.stroke(d); g.restore(); }
-    if (q > 0) { const m = v.l[0][Math.floor(v.l[0].length / 2)], x = X(m[0]), y = Y(m[1]); if (q < 1) { g.save(); g.globalAlpha = 1 - q; g.strokeStyle = v.c; g.lineWidth = 9; g.beginPath(); g.arc(x, y, 40 + q * 150, 0, TAU); g.stroke(); g.restore(); } pill(ui, q - 0.1, v.n, cl(x + v.lab[0], 118, W - 110), y + v.lab[1], 42, v.c === '#E0A526' ? '#8a5a06' : '#0B4F6C'); }
-  });
+  // 全景：四條河的真實位置
+  g.save(); g.globalAlpha = es((k - 1.2) / 0.8); g.lineCap = g.lineJoin = 'round'; for (const v of PANELS) for (const [id] of v.rivers) for (const l of RIVERS[id]) { const d = poly(l.map(([a, b]) => [X(a), Y(b)]), false); g.strokeStyle = '#fff'; g.lineWidth = 13; g.stroke(d); g.strokeStyle = v.col; g.lineWidth = 7; g.stroke(d); } g.restore();
+  // 唸到哪條河，就放大哪一塊
+  const D = dur(1), on = [0.02, 0.24, 0.56, 0.78].map((f) => A(1) - f * D); if (A(1) > -0.1) { g.fillStyle = `rgba(11,59,82,${0.18 * es((A(1) + 0.1) / 0.4)})`; g.fillRect(0, 0, W, H); }
+  PANELS.forEach((v, i) => { if (on[i] > 0) panelMap(ui, v, on[i], t, es(A(2) / 0.8)); });
   // 水 → 種田 → 定居 → 城市
   const st = [[A(2) + 0.05, '有水', (h) => wave3(h, '#1597C9')], [A(2) - dur(2) * 0.55, '種田', wheat], [A(3) - dur(3) * 0.35, '定居', hut], [A(3) - dur(3) * 0.72, '城市', city]];
-  st.forEach(([q, n, d], i) => { if (q < 0) return; const x = 150 + i * 260, y = 940 - (i % 2) * 14; if (i) { g.save(); g.globalAlpha = cl(q * 4); g.strokeStyle = INK; g.lineWidth = 9; g.lineCap = 'round'; const m = x - 130; g.stroke(new Path2D(`M${m - 14} ${y - 16}l15 16l-15 16`)); g.restore(); }
-    at(g, x, y + sin(t * 2 + i) * 4, bk(q / 0.32), () => { P(g, circ(0, 0, 100), '#FFF8EC', 7); at(g, 0, -4, 0.86, d); }); if (q > 0.12) pill(ui, q - 0.12, n, x, y + 104, 36); });
+  st.forEach(([q, n, d], i) => { if (q < 0) return; const x = 118 + i * 190, y = 1108; if (i) { g.save(); g.globalAlpha = cl(q * 4); g.strokeStyle = '#FFF8EC'; g.lineWidth = 9; g.lineCap = 'round'; g.stroke(new Path2D(`M${x - 101} ${y - 13}l12 13l-12 13`)); g.restore(); }
+    at(g, x, y + sin(t * 2 + i) * 3, bk(q / 0.32), () => { P(g, circ(0, 0, 72), '#FFF8EC', 6); at(g, 0, -6, 0.62, d); }); if (q > 0.12) pill(ui, q - 0.12, n, x, y + 78, 36); });
   if (A(1) < 0) ui.big(k - 0.5, [['文明，從河邊開始', 92, '#0B4F6C']], 330);
 }
 
@@ -220,9 +234,4 @@ export function panel(ui, k, k3, d3) { if (k < 0) return; const { g, W, H, imgs 
     const box = (q0, bx, by, bw, bh) => { if (q0 < 0) return; const u = eo(q0 / 0.3); g.lineWidth = 9; g.strokeStyle = '#FFC857'; g.stroke(rr(bx, by, bw * u, bh, 16)); }; box(k3 - 0.05, 806, 512, 440, 66); box(k3 - d3 * 0.24, 806, 584, 890, 116); box(k3 - d3 * 0.45, 806, 764, 240, 62); g.restore(); });
   const chips = [['什麼時候', 0.05], ['在哪裡', d3 * 0.24], ['要不要費用', d3 * 0.45]]; chips.forEach(([s, d], i) => pill(ui, k3 - d, s, [205, 520, 850][i], 1175, 46, '#FFC857', INK)); if (k3 < 0) pill(ui, k - 0.45, '翠鳥的活動地圖', W / 2, 1175, 50, '#17BEBB', '#06303f'); }
 const t = (a) => a * 0.8;
-export function riverWindow(ui, k) { const { g, W, H, imgs } = ui, im = imgs.river; g.fillStyle = '#e9e2d3'; g.fillRect(0, 0, W, H);
-  const wx = 60, wy = -40, ww = 1060, wh = 1300; g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip(); const s = 1160 / im.width, dy = -110; g.drawImage(im, wx - 40 + sin(k * 0.3) * 8, wy + dy, im.width * s, im.height * s);
-  // 河面閃光
-  const r = rng(53); for (let i = 0; i < 46; i++) { const v = r(), y = 330 + v * 780, x = mix(480, 1060, r()) - v * 260 * r(), p = r() * TAU, q = Math.pow(0.5 + 0.5 * sin(k * 2.6 + p), 5); spark(g, x, y, (9 + v * 22) * (0.6 + q), q); } shimmer(g, 300, 1100, 360, 1200, k, 40, 57, '#fff', 0.55); const gr = g.createLinearGradient(W, 0, 0, 900); gr.addColorStop(0, 'rgba(255,244,205,.5)'); gr.addColorStop(1, 'rgba(255,244,205,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, 1300); g.restore();
-  g.fillStyle = '#6b5242'; g.fillRect(0, 0, 60, H); for (const [x, y, w, h] of [[36, -10, 34, 1290], [690, -10, 24, 1270]]) P(g, `M${x} ${y}h${w}v${h}h${-w}z`, '#8a6b55', 5); P(g, 'M-20 250H1100V272H-20Z', '#8a6b55', 5); P(g, 'M-20 1250H1100V1310H-20Z', '#a27f64', 6); g.fillStyle = grad(g, 1310, H, '#c9b69c', '#a8927a'); g.fillRect(0, 1313, W, H); motes(ui, k); }
 export function endLogo(ui, k) { if (k < 0) return; const { g, W, H, imgs } = ui, im = imgs.logo; at(g, W / 2, 1452, bk(k / 0.35), () => { const w = 880, h = 420; ui.box(-w / 2, -h / 2, w, h, 12, '#FFF8EC'); const s = 560 / im.width; g.drawImage(im, -280, -h / 2 + 30, 560, im.height * s); ui.text('simple-join-river-togather.vercel.app', 0, h / 2 - 48, 44, { align: 'center', max: w - 70 }); }); }

@@ -179,14 +179,14 @@ function transition(t) {
   }
 }
 const view = (v) => (typeof v === 'string' ? RIG.views[v] || (v === 'end' && RIG.views.full) || (() => { throw Error('unknown view ' + v); })() : v);
-const popAt = (k) => (k < 0 || k > 0.38 ? 1 : 1 + Math.sin((k / 0.38) * Math.PI) * 0.07 * (1 - (k / 0.38) * 0.4));
+const popAt = (k) => (RIG.steady || k < 0 || k > 0.38 ? 1 : 1 + Math.sin((k / 0.38) * Math.PI) * 0.07 * (1 - (k / 0.38) * 0.4));
 let hooks = {};
 function drawFrame(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
   const i = Math.max(0, TL.scenes.findLastIndex((s) => t >= s.start - 1e-6)), s = TL.scenes[i], def = P.scenes[i], k = t - s.start, len = s.end - s.start;
   const li = Math.max(0, s.lines.findLastIndex((l) => t >= l.start - 0.12)), line = s.lines[li], dl = def.lines[li] || {};
   const from = view(def.from || def.view || 'full'), to = view(def.to || def.view || 'full'), e = def.move ? easeOut(k / def.move) : ease(k / len);
-  const cam = from.map((v, j) => mix(v, to[j], e)); cam[2] += k * 0.005;  def.lines.forEach((d, n) => { if (d.up) cam[1] += (d.up / cam[2]) * ease((t - s.lines[n].start) / 0.45); });  // up：這句開始時角色上移幾 px，避開片尾卡
+  const cam = from.map((v, j) => mix(v, to[j], e)); if (!RIG.steady) cam[2] += k * 0.005;  def.lines.forEach((d, n) => { if (d.up) cam[1] += (d.up / cam[2]) * ease((t - s.lines[n].start) / 0.45); });  // up：這句開始時角色上移幾 px，避開片尾卡
                        // 永遠有一點點推近，畫面才不會死板
   const hop = def.hop != null && k > def.hop ? Math.abs(Math.sin((k - def.hop) * 6.5)) * 24 * clamp(1.4 - (k - def.hop)) : 0;
   const ctx = { k, t, len, line: li, at: (n) => t - s.lines[n].start }, h = hooks[s.id] || {};  // at(n)：第 n 句開始後經過幾秒

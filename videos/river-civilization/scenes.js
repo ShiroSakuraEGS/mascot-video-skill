@@ -12,16 +12,17 @@ const story = (id, draw) => ({
 function cover(ui, img, z, dx, dy) { const { g, W, H } = ui, s = Math.max(W / img.width, H / img.height) * z; g.drawImage(img, W / 2 - img.width * s / 2 + dx, H / 2 - img.height * s / 2 + dy, img.width * s, img.height * s); }
 export default {
   cafe: {
-    behind(ui, { k, len }) { state.prop = 'cup'; state.k = k; const e = ui.ease(k / len); cover(ui, ui.imgs.cafe, ui.mix(1.14, 1.05, e), ui.mix(-26, 0, e), ui.mix(20, 0, e)); A.motes(ui, k); },
+    behind(ui, { k }) { state.prop = 'cup'; state.k = k; cover(ui, ui.imgs.cafe, 1.06, 0, 0); A.motes(ui, k); },
     front(ui, { k }) { A.light(ui, k); },
   },
   map: story('map', A.map), egypt: story('egypt', A.egypt), port: story('port', A.port), field: story('field', A.field), modern: story('modern', A.modern),
   site: {
-    behind(ui, { k, len }) { state.prop = 'pad'; state.k = k - 0.25; cover(ui, ui.imgs.cafe, 1.06 + 0.05 * ui.ease(k / len), 0, 0); A.motes(ui, k); },
+    behind(ui, { k }) { state.prop = 'pad'; state.k = k - 0.25; cover(ui, ui.imgs.cafe, 1.06, 0, 0); A.motes(ui, k); },
     top(ui, { at }) { A.panel(ui, at(1), at(2), lineDur('site', 2)); },
   },
   end: {
-    behind(ui, { k }) { state.prop = 'wave'; state.k = k - 0.15; A.riverWindow(ui, k); },
+    behind(ui, { k }) { state.prop = 'cupsolo'; state.k = k; cover(ui, ui.imgs.cafe, 1.06, 0, 0); A.motes(ui, k); },
+    front(ui, { k }) { A.light(ui, k); },
     top(ui, { at }) { A.endLogo(ui, at(2) - lineDur('end', 2) - 0.45); },
   },
 };

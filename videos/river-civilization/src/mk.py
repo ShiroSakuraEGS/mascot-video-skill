@@ -35,7 +35,7 @@ S=[
 ]
 P={'title':'河流和我們的生活','speaker':'翠羽姐姐','rig':'','width':1080,'height':1920,'fps':30,'scenery':False,'images':{'cafe':'rig/cafe.jpg','site':'site.webp','river':'river.webp','logo':'logo.webp'},
  'voice':{'id':'1593f893ae4943448d0123ed72b28524','model':'s3-pro-free','speed':1.0},
- 'music':{'file':'','end':None,'gain':.85},
+ 'music':{'file':'music.mp3','end':79.9,'gain':.85},
  'theme':{'font':'Chiron Hei HK','pixelFont':'Silkscreen','fontCss':'https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block',
   'colors':{'ink':'#0B3B52','panel':'#FFF8EC','muted':'#4C6470','soft':'#CDEFFF','accent':'#17BEBB','accent2':'#8FE3CF','particle':'#FFF3D6','pattern':'#ffffff'},
   'background':['#CDEFFF','#8FE3CF'],'pattern':'none','particles':'none','transition':'fade'},

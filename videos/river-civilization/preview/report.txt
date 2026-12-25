@@ -1,0 +1,2 @@
+→ voice.py
+找不到 Fish Audio 金鑰：請使用者自己存到 ~/.fish-audio-key，或改用 --silent／自己錄音

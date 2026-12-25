@@ -1,0 +1,340 @@
+{
+ "title": "河流和我們的生活",
+ "speaker": "翠羽姐姐",
+ "rig": "",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "scenery": false,
+ "images": {},
+ "voice": {
+  "id": "1593f893ae4943448d0123ed72b28524",
+  "model": "s3-pro-free",
+  "speed": 1.0
+ },
+ "music": {
+  "file": "",
+  "end": null,
+  "gain": 0.85
+ },
+ "theme": {
+  "font": "Chiron Hei HK",
+  "pixelFont": "Silkscreen",
+  "fontCss": "https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@500;700&family=Silkscreen&display=block",
+  "colors": {
+   "ink": "#0B3B52",
+   "panel": "#FFF8EC",
+   "muted": "#4C6470",
+   "soft": "#CDEFFF",
+   "accent": "#17BEBB",
+   "accent2": "#8FE3CF",
+   "particle": "#FFF3D6",
+   "pattern": "#ffffff"
+  },
+  "background": [
+   "#CDEFFF",
+   "#8FE3CF"
+  ],
+  "pattern": "none",
+  "particles": "none",
+  "transition": "fade"
+ },
+ "scenes": [
+  {
+   "id": "cafe",
+   "from": "cafeA",
+   "to": "cafeB",
+   "hold": 0.3,
+   "lines": [
+    {
+     "id": "a1",
+     "face": "happy",
+     "text": [
+      "早安，我是翠鳥河川活動速報的",
+      "虛擬速報員，翠羽姐姐。"
+     ],
+     "say": "[happy]早安！我是翠鸟河川活动速报的虚拟速报员，翠羽姐姐。",
+     "swap": [
+      [
+       1.0,
+       "normal"
+      ]
+     ],
+     "gap": 0.35
+    },
+    {
+     "id": "a2",
+     "face": "wink",
+     "text": [
+      "今天想跟你聊一件小事：",
+      "河流和我們的生活。"
+     ],
+     "say": "[relaxed]今天想跟你聊一件小事：河流和我们的生活。",
+     "swap": [
+      [
+       1.1,
+       "normal"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "character": false,
+   "hold": 0.3,
+   "lines": [
+    {
+     "id": "b1",
+     "face": "normal",
+     "text": [
+      "很多最早的文明",
+      "都在大河旁邊長出來，"
+     ],
+     "say": "[relaxed]很多最早的文明，都在大河旁边长出来，",
+     "gap": 0.15
+    },
+    {
+     "id": "b2",
+     "face": "normal",
+     "text": [
+      "像尼羅河、兩河流域、",
+      "印度河和黃河。"
+     ],
+     "say": "像尼罗河、两河流域、印度河和黄河。",
+     "gap": 0.4
+    },
+    {
+     "id": "b3",
+     "face": "happy",
+     "text": [
+      "因為有水，才能種田；"
+     ],
+     "say": "因为有水，才能种田；",
+     "gap": 0.2
+    },
+    {
+     "id": "b4",
+     "face": "normal",
+     "text": [
+      "有了糧食，人才能定居，",
+      "慢慢形成城市。"
+     ],
+     "say": "有了粮食，人才能定居，慢慢形成城市。"
+    }
+   ]
+  },
+  {
+   "id": "egypt",
+   "character": false,
+   "hold": 0.3,
+   "lines": [
+    {
+     "id": "c1",
+     "face": "normal",
+     "text": [
+      "古埃及人會觀察尼羅河每年漲水，",
+      "決定什麼時候播種。"
+     ],
+     "say": "古埃及人会观察尼罗河每年涨水，决定什么时候播种。",
+     "gap": 0.35
+    },
+    {
+     "id": "c2",
+     "face": "happy",
+     "text": [
+      "河流就像一本",
+      "很早的季節月曆。"
+     ],
+     "say": "[happy]河流就像一本很早的季节月历。"
+    }
+   ]
+  },
+  {
+   "id": "port",
+   "character": false,
+   "hold": 0.2,
+   "lines": [
+    {
+     "id": "d1",
+     "face": "happy",
+     "text": [
+      "台灣也有這樣的故事。"
+     ],
+     "say": "[happy]台湾也有这样的故事。",
+     "gap": 0.35
+    },
+    {
+     "id": "d2",
+     "face": "normal",
+     "text": [
+      "以前淡水河上船隻往來，",
+      "大稻埕因為碼頭熱鬧起來。"
+     ],
+     "say": "以前淡水河上船只往来，大稻<|phoneme_start|>cheng2<|phoneme_end|>因为码头热闹起来。"
+    }
+   ]
+  },
+  {
+   "id": "field",
+   "character": false,
+   "hold": 0.35,
+   "lines": [
+    {
+     "id": "d3",
+     "face": "normal",
+     "text": [
+      "人們挖水圳",
+      "把河水引到田裡，"
+     ],
+     "say": "人们挖水<|phoneme_start|>zun4<|phoneme_end|>把河水引到田里，",
+     "gap": 0.15
+    },
+    {
+     "id": "d4",
+     "face": "normal",
+     "text": [
+      "像台北的瑠公圳、",
+      "南部的嘉南大圳，"
+     ],
+     "say": "像台北的<|phoneme_start|>liu2<|phoneme_end|>公<|phoneme_start|>zun4<|phoneme_end|>、南部的嘉南大<|phoneme_start|>zun4<|phoneme_end|>，",
+     "gap": 0.2
+    },
+    {
+     "id": "d5",
+     "face": "happy",
+     "text": [
+      "養出一片片稻田。"
+     ],
+     "say": "养出一片片稻田。"
+    }
+   ]
+  },
+  {
+   "id": "modern",
+   "character": false,
+   "hold": 0.35,
+   "lines": [
+    {
+     "id": "e1",
+     "face": "normal",
+     "text": [
+      "到了現在，",
+      "我們喝的水、吃的米、"
+     ],
+     "say": "到了现在，我们喝的水、吃的米、",
+     "gap": 0.12
+    },
+    {
+     "id": "e2",
+     "face": "happy",
+     "text": [
+      "週末散步的河濱公園，",
+      "都還和河流連在一起。"
+     ],
+     "say": "周末散步的河滨公园，都还和河流连在一起。",
+     "gap": 0.4
+    },
+    {
+     "id": "e3",
+     "face": "closed",
+     "text": [
+      "只是太習慣了，",
+      "常常沒注意到它。"
+     ],
+     "say": "[relaxed]只是太习惯了，常常没注意到它。"
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "from": "padA",
+   "to": "padB",
+   "hold": 0.4,
+   "lines": [
+    {
+     "id": "f1",
+     "face": "normal",
+     "text": [
+      "如果想帶孩子認識家附近的河，",
+      "我先飛去幫你看過了。"
+     ],
+     "say": "[happy]如果想带孩子认识家附近的河，我先飞去帮你看过了。",
+     "swap": [
+      [
+       2.6,
+       "wink"
+      ]
+     ],
+     "gap": 0.35
+    },
+    {
+     "id": "f2",
+     "face": "normal",
+     "text": [
+      "翠鳥整理了",
+      "開放報名的河川活動，"
+     ],
+     "say": "翠鸟整理了开放报名的河川活动，",
+     "gap": 0.2
+    },
+    {
+     "id": "f3",
+     "face": "happy",
+     "text": [
+      "適合幾歲、在哪裡、",
+      "要不要費用，都寫清楚了。"
+     ],
+     "say": "适合几岁、在哪里、要不要费用，都写清楚了。",
+     "swap": [
+      [
+       1.6,
+       "normal"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "from": "waveA",
+   "to": "waveB",
+   "hold": 3,
+   "lines": [
+    {
+     "id": "g1",
+     "face": "normal",
+     "text": [
+      "你家附近有一條",
+      "什麼樣的河呢？"
+     ],
+     "say": "[happy]你家附近有一条什么样的河呢？",
+     "gap": 0.3
+    },
+    {
+     "id": "g2",
+     "face": "wink",
+     "text": [
+      "留言告訴我。"
+     ],
+     "say": "[happy]留言告诉我。",
+     "gap": 0.35
+    },
+    {
+     "id": "g3",
+     "face": "happy",
+     "text": [
+      "河面見！"
+     ],
+     "say": "[excited]河面见！",
+     "swap": [
+      [
+       1.6,
+       "normal"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

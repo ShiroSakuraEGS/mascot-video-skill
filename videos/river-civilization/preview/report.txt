@@ -33,6 +33,6 @@ mix.wav 78.32 s
 
 機器檢查通過。畫面仍要自己打開總表逐張看，標準在 references/quality.md
 → render.mjs --stills
-38 張，4 秒
+38 張，14 秒
 sheet.jpg 時間：0.4 4.2 8.4 9.1 9.8 12.7 16.8 19.3 23.1 23.7 24.4 28.3 31.4 31.9 32.6 33.8 38.6 39.2 39.9 42.2 45.7 47.8 48.3 49.0 51.5 55.2 58.2 58.8 59.4 62.8 66.0 69.5 70.3 70.9 72.7 73.9 75.0 78.0
 打開 /home/runner/work/mascot-video-skill/mascot-video-skill/videos/river-civilization/sheet.jpg 逐張看

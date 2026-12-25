@@ -6,7 +6,12 @@
  "height": 1920,
  "fps": 30,
  "scenery": false,
- "images": {},
+ "images": {
+  "cafe": "rig/cafe.jpg",
+  "site": "site.webp",
+  "river": "river.webp",
+  "logo": "logo.webp"
+ },
  "voice": {
   "id": "1593f893ae4943448d0123ed72b28524",
   "model": "s3-pro-free",
@@ -282,10 +287,10 @@
      "id": "f3",
      "face": "happy",
      "text": [
-      "適合幾歲、在哪裡、",
+      "什麼時候、在哪裡、",
       "要不要費用，都寫清楚了。"
      ],
-     "say": "适合几岁、在哪里、要不要费用，都写清楚了。",
+     "say": "什么时候、在哪里、要不要费用，都写清楚了。",
      "swap": [
       [
        1.6,

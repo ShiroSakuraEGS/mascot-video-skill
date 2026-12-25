@@ -1,1 +1,7 @@
-{"name":"翠羽姐姐","size":[1472,2630],"neck":[450,1000],"views":{"cafeA":[736,1315,1],"cafeB":[736,1315,1],"padA":[736,1315,1],"padB":[736,1315,1],"waveA":[736,1315,1],"waveB":[736,1315,1],"full":[736,1315,1]},"layers":[]}
+{"name":"翠羽姐姐（咖啡廳）","size":[1472,2630],"neck":[470,1010],"module":"face.js",
+ "views":{"cafeA":[800,1290,1.2],"cafeB":[736,1315,1],"padA":[736,1315,1],"padB":[760,1200,1.1],"waveA":[700,1230,1.1],"waveB":[736,1315,1],"full":[736,1315,1]},
+ "layers":[
+  {"custom":"arm","motion":"breathe","parts":["wave"]},
+  {"custom":"body","motion":"breathe","parts":["body"]},
+  {"custom":"head","motion":"head","parts":["head-normal","head-happy","head-wink","head-surprised","head-pout","head-closed","m-o","m-open","blink"]},
+  {"custom":"prop","motion":"breathe","parts":["hands","cupsolo","fingersR"]}]}

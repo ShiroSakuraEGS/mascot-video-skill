@@ -21,7 +21,7 @@ export default {
     top(ui, { at }) { A.panel(ui, at(1), at(2), lineDur('site', 2)); },
   },
   end: {
-    behind(ui, { k }) { state.prop = 'cupsolo'; state.k = k; cover(ui, ui.imgs.cafe, 1.06, 0, 0); A.motes(ui, k); },
+    behind(ui, { k }) { state.prop = 'cup'; state.k = k; cover(ui, ui.imgs.cafe, 1.06, 0, 0); A.motes(ui, k); },
     front(ui, { k }) { A.light(ui, k); },
     top(ui, { at }) { A.endLogo(ui, at(2) - lineDur('end', 2) - 0.45); },
   },
